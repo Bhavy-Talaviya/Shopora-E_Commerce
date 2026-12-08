@@ -60,7 +60,8 @@ export function Navbar() {
     clearSessionSyncFlag();
     useCartStore.getState().clearCart();
     useWishlistStore.getState().clearWishlist();
-    await signOut({ callbackUrl: "/" });
+    await signOut({ redirect: false });
+    window.location.assign("/");
   };
 
   const isAuthenticated = status === "authenticated" && Boolean(session?.user);

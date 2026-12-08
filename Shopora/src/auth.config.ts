@@ -5,6 +5,7 @@ import type { UserRole } from "@/types";
  * Edge-compatible Auth.js configuration (no database or Node-only imports).
  */
 export const authConfig: NextAuthConfig = {
+  trustHost: true,
   pages: {
     signIn: "/login",
   },

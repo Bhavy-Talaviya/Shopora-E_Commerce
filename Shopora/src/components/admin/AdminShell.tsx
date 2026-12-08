@@ -50,7 +50,8 @@ export function AdminShell({ user, children }: AdminShellProps) {
     clearSessionSyncFlag();
     useCartStore.getState().clearCart();
     useWishlistStore.getState().clearWishlist();
-    await signOut({ callbackUrl: "/admin/login" });
+    await signOut({ redirect: false });
+    window.location.assign("/admin/login");
   };
 
   const sidebarContent = (
