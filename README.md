@@ -1,4 +1,4 @@
-# 🛍️ Shopora — Full-Stack Next.js E-Commerce Application
+# 🛍️ Shopora — Full-Stack Next.js E-Commerce
 
 A modern, production-ready, full-stack **E-Commerce Web Application** built with **Next.js 15, TypeScript, Tailwind CSS, MongoDB, Mongoose, Auth.js, Zustand, React Hook Form, and Zod**.
 
