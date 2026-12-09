@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ShieldCheck, UserCheck } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Info, ShieldCheck, UserCheck } from "lucide-react";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,11 @@ export function AuthPortalView({
   defaultUserMode = "login",
   defaultAdminMode = "login",
 }: AuthPortalViewProps) {
+  const searchParams = useSearchParams();
+  const isCheckoutRedirect =
+    searchParams.get("callbackUrl") === "/checkout" ||
+    searchParams.get("reason") === "checkout";
+
   const [roleTab, setRoleTab] = useState<"admin" | "user">(defaultRole);
   const [userMode, setUserMode] = useState<"login" | "register">(
     defaultUserMode
@@ -145,6 +151,18 @@ export function AuthPortalView({
 
       {/* Form Body */}
       <div className="px-5 pb-5 pt-1 sm:px-7 sm:pb-6">
+        {!isAdmin && isCheckoutRedirect && (
+          <div
+            role="status"
+            className="mt-2 flex items-start gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 px-3.5 py-2.5 text-xs text-indigo-800"
+          >
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+            <span>
+              <strong>Sign in first</strong> to proceed to checkout. Your saved
+              cart items will open automatically once signed in.
+            </span>
+          </div>
+        )}
         {activeMode === "login" ? (
           <LoginForm
             key={`login-${roleTab}`}

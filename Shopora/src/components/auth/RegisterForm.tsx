@@ -94,8 +94,10 @@ export function RegisterForm({
     }
 
     clearSessionSyncFlag();
-    useCartStore.getState().clearCart();
-    useWishlistStore.getState().clearWishlist();
+    if (isAdminPortal) {
+      useCartStore.getState().clearCart();
+      useWishlistStore.getState().clearWishlist();
+    }
 
     const signInRes = await signIn("credentials", {
       email: normalizedEmail,

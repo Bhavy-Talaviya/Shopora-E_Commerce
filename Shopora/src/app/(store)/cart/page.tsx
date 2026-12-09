@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import {
   ArrowRight,
+  Lock,
   Minus,
   Plus,
   ShoppingBag,
@@ -14,6 +17,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useSyncedCart } from "@/hooks/use-synced-cart";
+import { toast } from "@/lib/stores/toast-store";
 import {
   calculateShippingFee,
   formatPrice,
@@ -21,6 +25,10 @@ import {
 } from "@/lib/utils";
 
 export default function CartPage() {
+  const router = useRouter();
+  const { status } = useSession();
+  const isAuthenticated = status === "authenticated";
+
   const {
     items,
     subtotal,
@@ -32,6 +40,19 @@ export default function CartPage() {
     removeFromCart,
     clearCartAndSync,
   } = useSyncedCart();
+
+  const handleProceedToCheckout = () => {
+    if (!isAuthenticated) {
+      toast(
+        "Please sign in first",
+        "info",
+        "Sign in or create an account to continue to checkout."
+      );
+      router.push("/login?callbackUrl=%2Fcheckout&reason=checkout");
+      return;
+    }
+    router.push("/checkout");
+  };
 
   if (!isHydrated) {
     return (
@@ -212,13 +233,22 @@ export default function CartPage() {
                 Payment method: Cash on Delivery (COD)
               </p>
 
-              <Link
-                href="/checkout"
-                className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+              <Button
+                type="button"
+                size="lg"
+                onClick={handleProceedToCheckout}
+                className="mt-6 w-full"
               >
+                {!isAuthenticated && <Lock className="h-4 w-4" />}
                 Proceed to Checkout
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </Button>
+
+              {status === "unauthenticated" && (
+                <p className="mt-2.5 text-center text-xs text-slate-500">
+                  Please sign in first to continue to checkout. Your cart stays saved.
+                </p>
+              )}
             </div>
           </div>
         </div>
